@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PluginInfos notsyncedinmultiplayer="true">
+  <MainAssemblyInfo assemblypath="%ModDir%/Windows/TraumaticPresence.dll" platforms="Windows" targets="Client" />
+  <MainAssemblyInfo assemblypath="%ModDir%/Linux/TraumaticPresence.dll" platforms="Linux" targets="Client" />
+  <MainAssemblyInfo assemblypath="%ModDir%/Mac/TraumaticPresence.dll" platforms="Mac" targets="Client" />
+  <ExtraAssemblyInfo assemblypath="%ModDir%/Libraries/Newtonsoft.Json.dll" targets="Client" />
+  <ExtraAssemblyInfo assemblypath="%ModDir%/Libraries/DiscordRPC.dll" targets="Client" />
+</PluginInfos>

@@ -1,9 +1,9 @@
 # Traumatic Presence
 
-A client-side C# Barotrauma mod that adds Rich Presence support to various bits of the aforementioned game via [DiscordRPC](https://github.com/Lachee/discord-rpc-csharp).
-May or may not also group players in the Steam friends tab via Steamworks. Steam's enhanced rich presence can't really be toyed around with as much as Discord's.
+A client-side C# Barotrauma mod that adds Rich Presence support to various bits of the aforementioned game via [DiscordRPC](https://github.com/Lachee/discord-rpc-csharp). Steam's enhanced rich presence can't really be toyed around with as much as Discord's.
 
 ## Displays:
+- Main Menu
 - Boss encounters
 - Sub name
 - Biome
@@ -23,10 +23,12 @@ Should be as simple as making a localization file and referencing it as Texts wi
 Some custom localization strings, if missing, fall back to a basegame equivalent if there's one that's good enough.
 
 # Building
-This project is based off of [MapleWheels/VSProjectSkeleton](https://github.com/MapleWheels/VSProjectSkeleton).
-- Clone the repo, exclude **Server** projects if they're not excluded already.
-- Change the deploy directories to match wherever *your* Barotrauma is.
-- You'll probably have to add the Steamworks reference yourself. Just make it point to the one found in the game or something.
-- Build the thingamajig. Don't forget to build Assets since it contains the Texts & necessary libraries.
+Either through Rider/VS or simply via dotnet commands. This project *doesn't* use LuaCsForBarotrauma anymore so it is quite simple.
+```
+dotnet build
+# alternatively:
+dotnet build -p:ModDeployDir="/whereverYourLocalModsIsLocated"
+```
+Steamworks references differ between OSes so there are multiple plugin assemblies
 
-The code's probably miserable but it functions.
+The code's probably not the greatest but it functions.

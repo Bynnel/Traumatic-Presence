@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Version>1.1.0</Version>
+    <RepositoryUrl>https://github.com/Bynnel/Traumatic-Presence</RepositoryUrl>
+    <GameVersion>1.15.38.1</GameVersion>
+    <BuildTarget>Client</BuildTarget>
+    <PlatformName Condition="$([MSBuild]::IsOSPlatform('Windows'))">Windows</PlatformName>
+    <PlatformName Condition="$([MSBuild]::IsOSPlatform('Linux'))">Linux</PlatformName>
+    <PlatformName Condition="$([MSBuild]::IsOSPlatform('OSX'))">Mac</PlatformName>
+    <OutputPath>bin/$(PlatformName)/$(Configuration)/</OutputPath>
+    <IntermediateOutputPath>obj/$(PlatformName)/$(Configuration)/</IntermediateOutputPath>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <ModDeployDir Condition="'$(ModDeployDir)' == ''">$(MSBuildProjectDirectory)/bin/$(Configuration)/LocalMods</ModDeployDir>
+    <ModDir>$(ModDeployDir)/Traumatic Presence</ModDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <AssemblyMetadata Include="GameVersion" Value="$(GameVersion)" />
+    <PackageReference Include="Barotrauma.ReferenceAssemblies.Vanilla.Publicized" Version="$(GameVersion)" />
+    <PackageReference Include="Barotrauma.ReferenceAssemblies.Libraries" Version="$(GameVersion)" />
+    <PackageReference Include="System.Collections.Immutable" Version="9.0.0" />
+    <PackageReference Include="DiscordRichPresence" Version="1.6.1.70" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+  </ItemGroup>
+  <Target Name="DeployPlugin" AfterTargets="Build">
+    <ItemGroup>
+      <ContentFiles Include="../Assets/Content/**/*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ContentFiles)" DestinationFolder="$(ModDir)/%(RecursiveDir)" />
+    <Copy SourceFiles="$(TargetPath);$(TargetDir)$(TargetName).pdb;$(TargetDir)$(TargetName).deps.json" DestinationFolder="$(ModDir)/$(PlatformName)" />
+    <Copy SourceFiles="$(TargetDir)DiscordRPC.dll;$(TargetDir)Newtonsoft.Json.dll" DestinationFolder="$(ModDir)/Libraries" />
+    <Message Importance="high" Text="Deployed $(PlatformName) client to $(ModDir)" />
+  </Target>
+</Project>
