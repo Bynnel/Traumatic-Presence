@@ -3,7 +3,7 @@
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <Version>1.1.0</Version>
+    <Version>2.0.1</Version>
     <RepositoryUrl>https://github.com/Bynnel/Traumatic-Presence</RepositoryUrl>
     <GameVersion>1.15.38.1</GameVersion>
     <BuildTarget>Client</BuildTarget>
@@ -20,6 +20,7 @@
     <AssemblyMetadata Include="GameVersion" Value="$(GameVersion)" />
     <PackageReference Include="Barotrauma.ReferenceAssemblies.Vanilla.Publicized" Version="$(GameVersion)" />
     <PackageReference Include="Barotrauma.ReferenceAssemblies.Libraries" Version="$(GameVersion)" />
+    <PackageReference Include="MonoMod.Utils" Version="25.0.11" IncludeAssets="compile" PrivateAssets="all" />
     <PackageReference Include="System.Collections.Immutable" Version="9.0.0" />
     <PackageReference Include="DiscordRichPresence" Version="1.6.1.70" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />

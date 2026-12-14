@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<contentpackage name="Traumatic Presence" modversion="1.1.0" gameversion="1.15.38.1" corepackage="false" steamworkshopid="3393519245" AccentColor="{R:147 G:112 B:219 A:255}">
+<contentpackage name="Traumatic Presence" modversion="2.0.1" gameversion="1.15.38.1" corepackage="false" steamworkshopid="3393519245" AccentColor="{R:147 G:112 B:219 A:255}">
     <PluginInfo file="%ModDir%/PluginInfo.xml" />
     <Text file="%ModDir%/Texts/English.xml" />
 </contentpackage>
